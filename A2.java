@@ -3,14 +3,14 @@ import java.awt.Color;
 public class A2 {
 
 
-    private static int[] weights_ = {1,1,1,1,1,1,1,1,1};
+    private static int[] weights_Blur = {1,1,1,1,1,1,1,1,1};
+    private static int[] weights_Sharpen = {-1,-1,-1,-1,16,-1,-1,-1,-1};
 //Weights för RGB?
     private static Color average(Color[] colors, int[] weights) {
         double red = 0;
         double green = 0;
         double blue = 0;
-        // Your code here
-
+;
         for(int i=0;i<colors.length;i++){
             red+= colors[i].getRed()*weights[i];
             green += colors[i].getGreen()*weights[i];
@@ -65,19 +65,14 @@ public class A2 {
         endX=OutsideOfImageXPosition(endX,p);
         endY=OutsideOfImageYPosition(endY,p);    
 
-        //System.out.println("startX: "+startX+" startY: "+startY);
-        //System.out.println("endX: "+endX+" endY: "+endY);
-
         int index =0;
         for(int i=startX; i<=endX;i++){
-            //System.out.println("i: "+i);
+          
             for(int j=startY;j<=endY;j++){
-               
-                //System.out.println("i: "+i+" j: "+j);
+             
                 nine[index] = p.get(i,j);
-                //System.out.println("Index"+index);
                 index++;
-            }// 0+0-i 0+1-i 0+2-i 1+0-i 1,1-i 1,2- 2,0-i 2,1-i 2,2-i
+            }
             
           }   
         
@@ -85,6 +80,7 @@ public class A2 {
     }
 
     public static void blur(Picture pic) {
+
         Color[] nine = new Color[9];
         Color averageColor = new Color(0,0,0);
 
@@ -93,18 +89,12 @@ public class A2 {
                 //System.out.println("j:"+j+" i: "+i);
                 nine=neighbours(i,j,pic);
                 //CalculateWeightedColor(nine);
-                averageColor=average(nine,weights_);
+                averageColor=average(nine,weights_Blur);
                 pic.set(i,j,averageColor);
-
-                //ApplyFilter(pic,nine,Filter.BLUR);
-                //DebuggingMethod(nine);
-
             }
             
-            
-            
         }
-        
+        pic.show();
         pic.save("pic5.jpg");
     }
 
@@ -132,47 +122,24 @@ public class A2 {
         return value;
 
     }
-/*'
-    private static void applyBlur(Picture pic,Color[] colorArray, Filter filter){
-        int counter=1;
-        for(int i=0; i<pic.width();i++){
-            for(int j=0; j<pic.height();i++){
-                if(counter==9)
-                {
 
-                }
-                counter++;
-            }
-        }
-    }
-'
-    private static Color CalculateWeightedColor(Color[] nine){
-        //Color weightedColor = new Color (0,0,0);
-        int weightedColorRed =0;
-        int weightedColorGreen=0;
-        int weightedColorBlue=0;
-        int counter=0;
-        for(int i=0;i<nine.length;i++){
-            if(nine[i]!=null){
-                weightedColorRed+=nine[i].getRed()*three_By_Three_GB_Effect[i];
-                weightedColorGreen+=nine[i].getGreen()*three_By_Three_GB_Effect[i];
-                weightedColorBlue+=nine[i].getBlue()*three_By_Three_GB_Effect[i];
-                counter++;
-            }
-
-        }
-        //System.out.println("Red: "+ clamp((int)(weightedColorRed/counter))+" Green: "+clamp((int)(weightedColorGreen/counter))+" Blue: "+clamp((int)(weightedColorBlue/counter)));
-        //System.out.println("Clamp: "+clamp( weightedColorRed/counter));
-        return new Color(clamp((int)(weightedColorRed/counter)),clamp((int)(weightedColorGreen/counter)),clamp((int)(weightedColorBlue/counter)));
-
-        //weightedColor = new Color ()
-    }
-
-*/
 
     public static void sharpen(Picture pic) {
-        // Implement the sharpen method
-        // Mind what you have to do with the ootput (show, save)
+        Color[] nine = new Color[9];
+        Color averageColor = new Color(0,0,0);
+        Picture sharpenedImage = new Picture(pic.width(),pic.height());
+        for(int i=1;i<pic.width()-1;i++){
+            for(int j=1;j<pic.height()-1;j++){
+                //System.out.println("j:"+j+" i: "+i);
+                nine=neighbours(i,j,pic);
+                //CalculateWeightedColor(nine);
+                averageColor=average(nine,weights_Sharpen);
+                sharpenedImage.set(i,j,averageColor);
+            }
+            
+        }
+        sharpenedImage.show();
+        sharpenedImage.save("pic6.jpg");
     }
 
     public static void vignette(Picture pic) {
@@ -194,10 +161,9 @@ public class A2 {
 
         Picture image = new Picture (inputString+".jpg");
 
-        //neighbours(0,0,image);
 
-        blur(image);
-
+        //blur(image);
+        sharpen(image); 
         //image.show();
 
 
