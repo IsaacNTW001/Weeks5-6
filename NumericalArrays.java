@@ -152,6 +152,54 @@ public class NumericalArrays {
     return sum;
   }
 
+
+  public static int sumRed(Color[] colorArray){
+    int sum = 0;
+    for(int i=0;i<colorArray.length;i++){
+      sum+= colorArray[i].getRed();
+    }
+
+    return sum;
+  }
+
+  public static int averageRed(Color[] colorArray){
+    return sumRed(colorArray)/colorArray.length;
+  }
+
+  public static int averageGreen(Color[] colorArray){
+    return sumGreen(colorArray)/colorArray.length;
+  }
+
+  public static int averageBlue(Color[] colorArray){
+    return sumBlue(colorArray)/colorArray.length;
+  }
+
+
+
+
+
+  public static int sumGreen(Color[] colorArray){
+    int sum = 0;
+    for(int i=0;i<colorArray.length;i++){
+      sum+=colorArray[i].getGreen();
+    }
+
+    return sum;
+  }
+
+
+  public static int sumBlue(Color[] colorArray){
+    int sum = 0;
+    for(int i=0;i<colorArray.length;i++){
+      sum+=colorArray[i].getBlue();
+    }
+
+    return sum;
+  }
+    public static int average(int sum,int length){
+    return sum/length;
+  }
+
   public static int average(Color[] colorArray){
     return sum(colorArray)/colorArray.length;
   }
@@ -343,17 +391,6 @@ public class NumericalArrays {
 
 
     return (int)Math.sqrt(variance);
-  }
-  public static double standardDeviation(Color[] colorArray){
-    double average = average(colorArray);
-    //double variance=0
-    double sigma=0;
-
-    for(int i=0;i<colorArray.length;i++){
-      sigma+=Math.pow((colorArray[i].getRed() + colorArray[i].getGreen() + colorArray[i].getBlue())-average,2);
-    }
-
-    return Math.sqrt(sigma/(colorArray.length-1));
   }
 
   /*
