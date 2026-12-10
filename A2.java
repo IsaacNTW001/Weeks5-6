@@ -18,17 +18,14 @@ public class A2 {
             blue += colors[i].getBlue()*weights[i];    
         }
 
-        
+
         int sumOfWeights = NumericalArrays.sum(weights);
         double redtot = red/sumOfWeights;
         double greentot = green/sumOfWeights;
         double bluetot = blue/sumOfWeights;
 
-        //System.out.println(redtot+" "+greentot+" " + bluetot);
-        
-
         return new Color((int)clamp(redtot), (int)clamp(greentot), (int)clamp(bluetot));
-        // return new Color((int)clamp(red/colors.length), (int)clamp(green/colors.length), (int)clamp(blue/colors.length));
+
     }
 
     private static int OutsideOfImageXPosition(int x, Picture p){
@@ -96,9 +93,9 @@ public class A2 {
 
         for(int i=1;i<pic.width()-1;i++){
             for(int j=1;j<pic.height()-1;j++){
-                //System.out.println("j:"+j+" i: "+i);
+             
                 nine=neighbours(i,j,pic);
-                //CalculateWeightedColor(nine);
+             
                 averageColor=average(nine,weights_Blur);
                 newImage.set(i,j,averageColor);
             }
@@ -140,9 +137,9 @@ public class A2 {
         Picture sharpenedImage = new Picture(pic.width(),pic.height());
         for(int i=1;i<pic.width()-1;i++){
             for(int j=1;j<pic.height()-1;j++){
-                //System.out.println("j:"+j+" i: "+i);
+            
                 nine=neighbours(i,j,pic);
-                //CalculateWeightedColor(nine);
+            
                 averageColor=average(nine,weights_Sharpen);
                 sharpenedImage.set(i,j,averageColor);
             }
@@ -158,7 +155,6 @@ public class A2 {
         double maxDistance = Math.sqrt(Math.pow(pic.width()/2,2)+ Math.pow(pic.height()/2,2));
         double distance = 0.0;
 
-        //double pixeldistancefromCenter=0.0;
         Color vignetteColor = new Color(0,0,0);
         Color pictureColor = new Color (0,0,0);
         double ratio=0;
@@ -171,8 +167,7 @@ public class A2 {
                 distance = Math.sqrt(Math.pow(i-pic.width()/2,2) + Math.pow(j-pic.height()/2,2));
 
                 ratio = (maxDistance-distance)/maxDistance;
-                //System.out.println(distance);
-                //System.out.println(ratio);
+
                 vignetteColor = new Color((int)clamp(pictureColor.getRed()*ratio),(int)clamp(pictureColor.getGreen()*ratio),(int)clamp(pictureColor.getBlue()*ratio));   
                 vignettedPicture.set(i,j,vignetteColor);
 
@@ -181,14 +176,6 @@ public class A2 {
 
         vignettedPicture.show();
         vignettedPicture.save("pic7.jpg");
-
-
-
-
-        //System.out.println("Distance from center: "+distance);
-
-        // Implement the vignete method
-        // Mind what you have to do with the ootput (show, save)
     }
 
     private static void DebuggingMethod(Color[] colorArray){
@@ -204,12 +191,12 @@ public class A2 {
 
         String inputString = args[0];
 
-        Picture image = new Picture (inputString+".jpg");
+        Picture image = new Picture (inputString);
 
 
         blur(image);
         sharpen(image); 
-        //vignette(image);
+        vignette(image);
         //image.show();
 
 
